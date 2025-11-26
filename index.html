@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Об'єкти та сортування</title>
+</head>
+<body>
+<h2>Задача 1 — Об'єкт із методом</h2>
+<div id="task1"></div>
+
+<h2>Задача 2 — Сортування столиць</h2>
+<div id="sortAlpha"></div>
+
+<h3>Сортування за кількістю населення:</h3>
+<div id="sortPopulation"></div>
+
+<script>
+    let car = {
+        brand: "Toyota",
+        year: 2018,
+        color: "Red",
+        showInfo: function () {
+            return "Марка: " + this.brand + "<br>Рік випуску: " + this.year + "<br>Колір: " + this.color;
+        }
+    };
+
+    document.getElementById("task1").innerHTML = car.showInfo();
+
+    let capitals = {
+        "Tokyo": 37400068,
+        "London": 9304016,
+        "Paris": 11020000,
+        "Kyiv": 2963199,
+        "Berlin": 3769495,
+        "Rome": 2873000
+    };
+    let sortByAlphabet = Object.entries(capitals).sort(
+        (a, b) => a[0].localeCompare(b[0])
+    );
+    document.getElementById("sortAlpha").innerHTML = sortByAlphabet
+        .map(item => item[0] + " — " + item[1].toLocaleString("en-US") + " людей")
+        .join("<br>");
+    let sortByPopulation = Object.entries(capitals).sort(
+        (a, b) => b[1] - a[1]
+    );
+    document.getElementById("sortPopulation").innerHTML = sortByPopulation
+        .map(item => item[0] + " — " + item[1].toLocaleString("en-US") + " людей")
+        .join("<br>");
+</script>
+
+</body>
+</html>
